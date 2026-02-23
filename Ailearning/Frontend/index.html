@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Academic Advisor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><i class="fas fa-graduation-cap"></i>AI Academic Advisor</div>
+            <div class="nav-links">
+                <a href="#" id="home-link">Home</a>
+                <a href="#" id="form-link">Get Advice</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LANDING PAGE -->
+    <section id="landing-section">
+        <div class="hero">
+            <div class="container">
+                <div class="hero-text">
+                    <h1>AI-Powered Academic & Career Guidance</h1>
+                    <p>Enter your grades, favorite subjects, and interests. Our AI analyzes your profile and recommends university courses, career paths, and learning resources.</p>
+                    <a href="#" id="hero-btn" class="btn">Start Your Journey →</a>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-robot"></i>
+                    <i class="fas fa-brain"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM PAGE -->
+    <section id="form-section" class="form-page hidden">
+        <div class="container">
+            <div class="form-card">
+                <h1>📋 Student Profile</h1>
+                <p class="form-subtitle">Fill in your details for personalized AI recommendations</p>
+
+                <!-- Student Information -->
+                <div class="form-row">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="e.g., John Kamau" required>
+                </div>
+
+                <div class="form-row double">
+                    <div>
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div>
+                        <label>Phone</label>
+                        <input type="tel" id="phone" placeholder="+254 700 000000">
+                    </div>
+                </div>
+
+                <!-- Subjects & Grades -->
+                <div class="form-row">
+                    <label>Subjects & Grades <span class="note">(Add all your subjects)</span></label>
+                    <div id="grades-container"></div>
+                    <button class="add-btn" id="add-grade-btn" type="button">
+                        <i class="fas fa-plus"></i> Add Subject
+                    </button>
+                </div>
+
+                <!-- Interests -->
+                <div class="form-row">
+                    <label>Your Interests <span class="note">(What do you enjoy?)</span></label>
+                    <div class="interests-area" id="interests-area"></div>
+                    <div class="interest-input-group">
+                        <input type="text" id="new-interest" placeholder="e.g., Artificial Intelligence, Robotics, Healthcare">
+                        <button class="add-btn" id="add-interest-btn" type="button">Add Interest</button>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button class="btn-submit" id="submitFormBtn">
+                    <i class="fas fa-magic"></i> Generate AI Recommendations
+                </button>
+
+                <!-- Loading Indicator (hidden by default) -->
+                <div id="loadingIndicator" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>AI is analyzing your profile...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTS PAGE -->
+    <section id="results-section" class="results-page hidden">
+        <div class="container">
+            <div class="results-header">
+                <h1>Your AI Recommendations</h1>
+                <div class="student-badge" id="resultsStudentName">Student</div>
+            </div>
+
+            <!-- Results Container -->
+            <div class="results-container" id="resultsContainer">
+                <!-- Results will be populated here by API response -->
+            </div>
+
+            <!-- Error Message (hidden by default) -->
+            <div id="errorMessage" class="error-message hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Failed to get recommendations. Please try again.</p>
+            </div>
+
+            <div class="results-actions">
+                <a href="#" id="backToFormBtn" class="btn btn-outline">← Edit Profile</a>
+                <a href="#" id="saveResultsBtn" class="btn">Save Recommendations</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 AI Academic Advisor </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
